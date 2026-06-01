@@ -1,0 +1,2151 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full bg-slate-50">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mastering Obligation & Prohibition (4B)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons for Educational Context -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            200: '#ddd6fe',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            800: '#5b21b6',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth scrolling and transitions */
+        html { scroll-behavior: smooth; }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="h-full font-sans antialiased text-slate-800 flex flex-col">
+
+<!-- Header principal de navegación -->
+<header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16 items-center">
+            <!-- Logo y Título -->
+            <div class="flex items-center space-x-3">
+                <div class="bg-brand-600 text-white p-2.5 rounded-xl shadow-md flex items-center justify-center">
+                    <i class="fa-solid fa-graduation-cap text-lg"></i>
+                </div>
+                <div>
+                    <span class="text-xs font-bold text-brand-600 uppercase tracking-widest block leading-none">English Gramlab</span>
+                    <h1 class="text-lg font-extrabold text-slate-900 tracking-tight">Obligation & Prohibition</h1>
+                </div>
+            </div>
+            
+            <!-- Selector de Pestañas Principal -->
+            <nav class="hidden md:flex space-x-1 bg-slate-100 p-1 rounded-xl">
+                <button onclick="switchTab('study')" id="tab-study-btn" class="tab-btn px-4 py-2 text-sm font-semibold rounded-lg bg-white text-brand-700 shadow-sm transition-all duration-200 flex items-center gap-2">
+                    <i class="fa-solid fa-book-open"></i> Guía de Estudio
+                </button>
+                <button onclick="switchTab('cheatsheet')" id="tab-cheatsheet-btn" class="tab-btn px-4 py-2 text-sm font-medium rounded-lg text-slate-600 hover:text-slate-900 transition-all duration-200 flex items-center gap-2">
+                    <i class="fa-solid fa-table"></i> La Chuleta
+                </button>
+                <button onclick="switchTab('practice')" id="tab-practice-btn" class="tab-btn px-4 py-2 text-sm font-medium rounded-lg text-slate-600 hover:text-slate-900 transition-all duration-200 flex items-center gap-2">
+                    <i class="fa-solid fa-circle-check"></i> Práctica (50 Ejercicios)
+                </button>
+                <button onclick="switchTab('progress')" id="tab-progress-btn" class="tab-btn px-4 py-2 text-sm font-medium rounded-lg text-slate-600 hover:text-slate-900 transition-all duration-200 flex items-center gap-2">
+                    <i class="fa-solid fa-chart-line"></i> Mi Progreso
+                </button>
+            </nav>
+
+            <!-- Menú Móvil - Indicador de tema -->
+            <div class="flex items-center space-x-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-100 text-indigo-800">
+                    Nivel B2/C1
+                </span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Navegación móvil (fijada abajo para mejor accesibilidad táctil) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 z-50 shadow-lg px-4 py-2 flex justify-around">
+    <button onclick="switchTab('study')" id="mob-tab-study-btn" class="mob-tab-btn flex flex-col items-center justify-center py-1 text-brand-600 font-semibold text-xs transition-colors duration-150">
+        <i class="fa-solid fa-book-open text-base mb-1"></i>
+        <span>Estudio</span>
+    </button>
+    <button onclick="switchTab('cheatsheet')" id="mob-tab-cheatsheet-btn" class="mob-tab-btn flex flex-col items-center justify-center py-1 text-slate-500 hover:text-slate-900 text-xs transition-colors duration-150">
+        <i class="fa-solid fa-table text-base mb-1"></i>
+        <span>Chuleta</span>
+    </button>
+    <button onclick="switchTab('practice')" id="mob-tab-practice-btn" class="mob-tab-btn flex flex-col items-center justify-center py-1 text-slate-500 hover:text-slate-900 text-xs transition-colors duration-150">
+        <i class="fa-solid fa-circle-check text-base mb-1"></i>
+        <span>Práctica</span>
+    </button>
+    <button onclick="switchTab('progress')" id="mob-tab-progress-btn" class="mob-tab-btn flex flex-col items-center justify-center py-1 text-slate-500 hover:text-slate-900 text-xs transition-colors duration-150">
+        <i class="fa-solid fa-chart-line text-base mb-1"></i>
+        <span>Progreso</span>
+    </button>
+</nav>
+
+<!-- Contenedor Principal -->
+<main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 mb-20 md:mb-6">
+
+    <!-- SECCIÓN 1: GUÍA DE ESTUDIO -->
+    <section id="tab-study" class="tab-content block space-y-8">
+        
+        <!-- Tarjeta de bienvenida de la Unidad -->
+        <div class="bg-gradient-to-r from-brand-700 via-brand-600 to-indigo-600 rounded-3xl p-6 md:p-8 text-white shadow-xl relative overflow-hidden">
+            <div class="absolute right-0 bottom-0 opacity-10 transform translate-y-1/4 translate-x-1/8 pointer-events-none">
+                <i class="fa-solid fa-circle-info text-[250px]"></i>
+            </div>
+            <div class="relative z-10 max-w-3xl">
+                <span class="inline-block bg-white/20 backdrop-blur-md text-brand-50 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-4">
+                    Unidad 4B: Obligation and Prohibition (Copia 23 del 28-05-26.pdf)
+                </span>
+                <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-2">Domina las Reglas de Obligación, Ausencia y Prohibición</h2>
+                <p class="text-brand-100 text-base md:text-lg mb-6 leading-relaxed">
+                    Aprende las sutiles pero cruciales diferencias entre modales y frases modales en inglés. Desde las normas escritas más estrictas hasta las decisiones completamente opcionales de tu día a día.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="switchTab('practice')" class="bg-white text-brand-700 hover:bg-brand-50 transition-colors font-bold px-6 py-3 rounded-xl shadow-lg flex items-center gap-2">
+                        <i class="fa-solid fa-play"></i> Ir a practicar ahora
+                    </button>
+                    <button onclick="switchTab('cheatsheet')" class="bg-brand-800/40 hover:bg-brand-800/60 text-white transition-colors border border-brand-300/30 font-medium px-6 py-3 rounded-xl flex items-center gap-2">
+                        <i class="fa-solid fa-table"></i> Ver tabla resumen
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sub-Navegación de Temas de Estudio -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Filtrar por bloque gramatical:</h3>
+            <div class="flex flex-wrap gap-2">
+                <button onclick="filterStudyCards('all')" id="btn-study-all" class="study-filter-btn px-4 py-2 text-sm font-semibold rounded-xl bg-brand-100 text-brand-700">Todos los Temas</button>
+                <button onclick="filterStudyCards('obligation')" id="btn-study-obligation" class="study-filter-btn px-4 py-2 text-sm font-medium rounded-xl text-slate-600 hover:bg-slate-100">1. Obligation</button>
+                <button onclick="filterStudyCards('no-obligation')" id="btn-study-no-obligation" class="study-filter-btn px-4 py-2 text-sm font-medium rounded-xl text-slate-600 hover:bg-slate-100">2. No Obligation</button>
+                <button onclick="filterStudyCards('prohibition')" id="btn-study-prohibition" class="study-filter-btn px-4 py-2 text-sm font-medium rounded-xl text-slate-600 hover:bg-slate-100">3. Prohibition</button>
+                <button onclick="filterStudyCards('advanced-debates')" id="btn-study-advanced-debates" class="study-filter-btn px-4 py-2 text-sm font-semibold rounded-xl text-indigo-600 hover:bg-indigo-50 border border-indigo-200">💡 Análisis Avanzado</button>
+            </div>
+        </div>
+
+        <!-- Cartas de Explicaciones Detalladas -->
+        <div id="study-cards-container" class="space-y-12">
+
+            <!-- BLOQUE 1: OBLIGATION -->
+            <div class="study-block-group" data-category="obligation">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">1</span>
+                    <h3 class="text-2xl font-bold text-slate-900">Obligation (Obligación)</h3>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    
+                    <!-- Have to -->
+                    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+                        <div class="absolute top-0 left-0 w-2 h-full bg-emerald-500"></div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">have to</span>
+                            <span class="text-xs text-slate-400 font-medium">Uso General & Todos los Tiempos</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-800 mb-2">have to</h4>
+                        <p class="text-slate-600 text-sm mb-4 leading-relaxed">
+                            Se utiliza principalmente para expresar <strong>obligaciones generales o externas</strong> impuestas por normas, circunstancias o terceras personas. 
+                        </p>
+                        <div class="bg-yellow-50 border-l-4 border-yellow-400 p-3 rounded-r-xl mb-4 text-xs text-yellow-800">
+                            <strong><i class="fa-solid fa-triangle-exclamation"></i> Nota Temporal:</strong> Se puede usar en todos los tiempos gramaticales. <em>"Had to"</em> para el pasado e <em>"will have to"</em> para el futuro.
+                        </div>
+                        <div class="space-y-2">
+                            <h5 class="text-xs font-bold text-slate-400 uppercase tracking-widest">Ejemplos Clave:</h5>
+                            <ul class="text-sm text-slate-700 space-y-1.5 list-disc list-inside">
+                                <li>I <strong>have to</strong> brush my teeth three times a day. <span class="text-slate-400 text-xs">(Hábito)</span></li>
+                                <li>She <strong>has to</strong> wear a uniform at school. <span class="text-slate-400 text-xs">(Regla externa)</span></li>
+                                <li>We <strong>had to</strong> submit the paperwork yesterday. <span class="text-slate-400 text-xs">(Pasado)</span></li>
+                                <li>You <strong>will have to</strong> pay a fine if you are late. <span class="text-slate-400 text-xs">(Futuro)</span></li>
+                                <li>Do they <strong>have to</strong> work on Sundays? <span class="text-slate-400 text-xs">(Pregunta)</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Have got to -->
+                    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+                        <div class="absolute top-0 left-0 w-2 h-full bg-emerald-500"></div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">have got to</span>
+                            <span class="text-xs text-slate-400 font-medium">Presente / Futuro Inmediato</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-800 mb-2">have got to</h4>
+                        <p class="text-slate-600 text-sm mb-4 leading-relaxed">
+                            Es un verbo semi-modal usado de forma más informal en el habla cotidiana para expresar una <strong>obligación muy fuerte en el momento o futuro inmediato</strong>.
+                        </p>
+                        <div class="bg-red-50 border-l-4 border-red-400 p-3 rounded-r-xl mb-4 text-xs text-red-800">
+                            <strong><i class="fa-solid fa-ban"></i> Restricción Crítica:</strong> ¡NO se puede usar en el pasado ni en el futuro perfecto! Es puramente del presente.
+                        </div>
+                        <div class="space-y-2">
+                            <h5 class="text-xs font-bold text-slate-400 uppercase tracking-widest">Ejemplos Clave:</h5>
+                            <ul class="text-sm text-slate-700 space-y-1.5 list-disc list-inside">
+                                <li>I'<strong>ve got to</strong> call my mom tonight, it's her birthday. <span class="text-slate-400 text-xs">(Urgente)</span></li>
+                                <li>You'<strong>ve got to</strong> study harder, the exam is tomorrow. <span class="text-slate-400 text-xs">(Fuerte)</span></li>
+                                <li>We'<strong>ve got to</strong> run, the train leaves in 2 minutes!</li>
+                                <li>He <strong>has got to</strong> make a decision now.</li>
+                                <li>Have you <strong>got to</strong> leave so early? <span class="text-slate-400 text-xs">(Pregunta)</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Need to -->
+                    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+                        <div class="absolute top-0 left-0 w-2 h-full bg-emerald-500"></div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">need to</span>
+                            <span class="text-xs text-slate-400 font-medium">Necesidad / Objetivos</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-800 mb-2">need to</h4>
+                        <p class="text-slate-600 text-sm mb-4 leading-relaxed">
+                            Expresa cosas que son <strong>necesarias, esenciales o metas personales</strong> necesarias para lograr un fin. Al igual que <em>"have to"</em>, es totalmente flexible en sus tiempos verbales.
+                        </p>
+                        <div class="bg-yellow-50 border-l-4 border-yellow-400 p-3 rounded-r-xl mb-4 text-xs text-yellow-800">
+                            <strong><i class="fa-solid fa-clock"></i> Nota de Tiempos:</strong> <em>"have to"</em> y <em>"need"</em> se comportan como verbos normales para expresar obligaciones pasadas, presentes o futuras.
+                        </div>
+                        <div class="space-y-2">
+                            <h5 class="text-xs font-bold text-slate-400 uppercase tracking-widest">Ejemplos Clave:</h5>
+                            <ul class="text-sm text-slate-700 space-y-1.5 list-disc list-inside">
+                                <li>I <strong>need to</strong> buy milk; we ran out completely. <span class="text-slate-400 text-xs">(Necesidad física)</span></li>
+                                <li>She <strong>needs to</strong> study to pass the exam. <span class="text-slate-400 text-xs">(Para lograr una meta)</span></li>
+                                <li>They <strong>needed to</strong> renew their passports last month. <span class="text-slate-400 text-xs">(Pasado)</span></li>
+                                <li>We will <strong>need to</strong> hire someone next year. <span class="text-slate-400 text-xs">(Futuro)</span></li>
+                                <li>Do you <strong>need to</strong> use my charger?</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Must -->
+                    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+                        <div class="absolute top-0 left-0 w-2 h-full bg-emerald-500"></div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">must</span>
+                            <span class="text-xs text-slate-400 font-medium">Obligación Personal / Fuerte</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-800 mb-2">must</h4>
+                        <p class="text-slate-600 text-sm mb-4 leading-relaxed">
+                            Expresa una <strong>obligación muy fuerte y de carácter personal u originada por el hablante</strong> (sientes internamente que es tu deber).
+                        </p>
+                        <div class="bg-red-50 border-l-4 border-red-400 p-3 rounded-r-xl mb-4 text-xs text-red-800">
+                            <strong><i class="fa-solid fa-ban"></i> Restricción Crítica:</strong> ¡<em>"Must"</em> SOLO se puede usar en el presente! En pasado debes cambiar obligatoriamente a <em>"had to"</em>.
+                        </div>
+                        <div class="space-y-2">
+                            <h5 class="text-xs font-bold text-slate-400 uppercase tracking-widest">Ejemplos Clave:</h5>
+                            <ul class="text-sm text-slate-700 space-y-1.5 list-disc list-inside">
+                                <li>I <strong>must</strong> tell you something confidential. <span class="text-slate-400 text-xs">(Obligación interna mía)</span></li>
+                                <li>We <strong>must</strong> visit our grandparents more often. <span class="text-slate-400 text-xs">(Sentimiento de deber)</span></li>
+                                <li>You <strong>must</strong> complete the enrollment by tomorrow. <span class="text-slate-400 text-xs">(Regla muy directa)</span></li>
+                                <li>I <strong>must</strong> stop eating fast food, I want to be healthy.</li>
+                                <li>You <strong>must</strong> see this artwork; it is spectacular.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Be required to -->
+                    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group lg:col-span-2">
+                        <div class="absolute top-0 left-0 w-2 h-full bg-emerald-500"></div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">be required to</span>
+                            <span class="text-xs text-slate-400 font-medium">Formal & Reglas Oficiales</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-800 mb-2">be required to</h4>
+                        <p class="text-slate-600 text-sm mb-4 leading-relaxed">
+                            Es una **estructura formal similar a un modal**. Se utiliza principalmente en el ámbito corporativo, legal o institucional para denotar normas estrictas del lugar, contratos o leyes civiles de forma objetiva.
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-emerald-50/50 p-3 rounded-xl border border-emerald-100">
+                                <span class="text-xs font-bold text-emerald-800 uppercase block mb-1">Nota de Estructura</span>
+                                <p class="text-xs text-slate-600">Al ser el verbo "to be", se conjuga según la persona y el tiempo verbal (is required / were required / will be required).</p>
+                            </div>
+                            <div class="space-y-2">
+                                <h5 class="text-xs font-bold text-slate-400 uppercase tracking-widest">Ejemplos Clave:</h5>
+                                <ul class="text-sm text-slate-700 space-y-1.5 list-disc list-inside">
+                                    <li>Employees <strong>are required to</strong> wear helmets.</li>
+                                    <li>I <strong>was required to</strong> take a drug test before starting. <span class="text-slate-400 text-xs">(Pasado)</span></li>
+                                    <li>All guests <strong>are required to</strong> show their ID. <span class="text-slate-400 text-xs">(Formal)</span></li>
+                                    <li>Students <strong>will be required to</strong> upload their files online. <span class="text-slate-400 text-xs">(Futuro)</span></li>
+                                    <li>Are you <strong>required to</strong> work overtime?</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- BLOQUE 2: NO OBLIGATION -->
+            <div class="study-block-group" data-category="no-obligation">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold">2</span>
+                    <h3 class="text-2xl font-bold text-slate-900">No Obligation (Ausencia de Obligación)</h3>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    
+                    <!-- Don't have to -->
+                    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+                        <div class="absolute top-0 left-0 w-2 h-full bg-indigo-500"></div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-full">don't have to</span>
+                            <span class="text-xs text-indigo-600 font-bold">"Up to you!" 💡</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-800 mb-2">don't have to / not required to</h4>
+                        <p class="text-slate-600 text-sm mb-4 leading-relaxed">
+                            Significa que **algo no es obligatorio ni requerido por ninguna regla, pero es totalmente posible e interactivo si lo deseas hacer**.
+                        </p>
+                        <div class="bg-indigo-50 border-l-4 border-indigo-400 p-4 rounded-r-xl mb-4 text-xs text-indigo-900 leading-relaxed">
+                            <span class="font-extrabold block text-indigo-800 text-sm mb-1">💡 En pocas palabras:</span>
+                            Decir "don't have to" es exactamente igual a decirle a alguien en español: <strong>"Oye, no es necesario que lo hagas, pero si tú quieres... ¡cosa tuya / depende de ti!"</strong> <span class="font-semibold italic text-brand-700">(It's up to you!)</span>.
+                        </div>
+                        <div class="space-y-2">
+                            <h5 class="text-xs font-bold text-slate-400 uppercase tracking-widest">Ejemplos Clave:</h5>
+                            <ul class="text-sm text-slate-700 space-y-1.5 list-disc list-inside">
+                                <li>You <strong>don't have to</strong> arrive before 8. <span class="text-slate-400 text-xs">(Si quieres venir, puedes, but it's up to you)</span></li>
+                                <li>They <strong>didn't have to</strong> work so hard. <span class="text-slate-400 text-xs">(Pasado - No era obligatorio)</span></li>
+                                <li>We <strong>don't have to</strong> work overtime on Saturdays.</li>
+                                <li>She <strong>didn't have to</strong> attend the presentation, but she went anyway.</li>
+                                <li>You <strong>don't have to</strong> bring anything. We have plenty of pizza!</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Don't need to / needn't -->
+                    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+                        <div class="absolute top-0 left-0 w-2 h-full bg-indigo-500"></div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-full">don't need to / needn't</span>
+                            <span class="text-xs text-slate-400 font-medium">Innecesario pero permitido</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-800 mb-2">don't need to (needn't)</h4>
+                        <p class="text-slate-600 text-sm mb-4 leading-relaxed">
+                            Se usa para expresar que **algo no es necesario**, aunque también puedes hacerlo si quieres. A veces se usa para denotar que el hablante **no espera** que hagas algo.
+                        </p>
+                        <div class="bg-amber-50 border-l-4 border-amber-400 p-3 rounded-r-xl mb-4 text-xs text-amber-800">
+                            <strong><i class="fa-solid fa-lightbulb"></i> Clave Gramatical:</strong> <em>"needn't"</em> funciona como un modal puro: no lleva "to" detrás y no cambia en tercera persona (He needn't buy). Es muy común en inglés británico formal.
+                        </div>
+                        <div class="space-y-2">
+                            <h5 class="text-xs font-bold text-slate-400 uppercase tracking-widest">Ejemplos Clave:</h5>
+                            <ul class="text-sm text-slate-700 space-y-1.5 list-disc list-inside">
+                                <li>You <strong>don't need to</strong> come to the meeting next week. <span class="text-slate-400 text-xs">(Innecesario)</span></li>
+                                <li>She <strong>needn't</strong> worry about her grades. <span class="text-slate-400 text-xs">(No es necesario - estructura modal)</span></li>
+                                <li>I <strong>don't need to</strong> work next Monday! <span class="text-slate-400 text-xs">(¡Qué suerte!)</span></li>
+                                <li>Peter <strong>doesn't need to</strong> worry about money; he's wealthy.</li>
+                                <li>You <strong>needn't</strong> cook today, we're going out for dinner.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- BLOQUE 3: PROHIBITION -->
+            <div class="study-block-group" data-category="prohibition">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="w-8 h-8 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center font-bold">3</span>
+                    <h3 class="text-2xl font-bold text-slate-900">Prohibition (Prohibición Estricta)</h3>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    
+                    <!-- Mustn't -->
+                    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+                        <div class="absolute top-0 left-0 w-2 h-full bg-rose-500"></div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-rose-700 bg-rose-50 px-2.5 py-1 rounded-full">mustn't</span>
+                            <span class="text-xs text-rose-600 font-bold">Prohibición por Regla / Cartel 🛑</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-800 mb-2">must not / mustn't</h4>
+                        <p class="text-slate-600 text-sm mb-4 leading-relaxed">
+                            Se usa para expresar lo que **está formalmente prohibido o no permitido**. Es extremadamente común en **letreros públicos, leyes formales o advertencias escritas**.
+                        </p>
+                        <div class="bg-rose-50 p-3 rounded-xl text-xs text-rose-800 mb-4 leading-relaxed">
+                            <strong>⚠️ Diferencia crucial:</strong> Mientras que <em>"don't have to"</em> te da la opción, <strong>"mustn't" es una barrera absoluta</strong>. Hacerlo causará una consecuencia grave o ilegalidad.
+                        </div>
+                        <div class="space-y-2">
+                            <h5 class="text-xs font-bold text-slate-400 uppercase tracking-widest">Ejemplos Clave:</h5>
+                            <ul class="text-sm text-slate-700 space-y-1.5 list-disc list-inside">
+                                <li>Visitors <strong>must not</strong> park in the staff car park.</li>
+                                <li>You <strong>mustn't</strong> say things like that to your sister. <span class="text-slate-400 text-xs">(Moralmente prohibido)</span></li>
+                                <li>Baggage <strong>must not</strong> be left unattended. <span class="text-slate-400 text-xs">(Cartel de aeropuerto)</span></li>
+                                <li>Guests <strong>must not</strong> make noise after 10 p.m.</li>
+                                <li>You <strong>mustn't</strong> touch the museum exhibits.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Can't -->
+                    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+                        <div class="absolute top-0 left-0 w-2 h-full bg-rose-500"></div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-rose-700 bg-rose-50 px-2.5 py-1 rounded-full">can't</span>
+                            <span class="text-xs text-rose-600 font-bold">Contra la Ley o Reglas 👮‍♂️</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-800 mb-2">can't</h4>
+                        <p class="text-slate-600 text-sm mb-4 leading-relaxed">
+                            Se usa para hablar de cosas que **están en contra de las reglas o la ley**, especialmente cuando **nosotros no creamos las normas** (solo las reportamos).
+                        </p>
+                        <div class="bg-slate-50 border border-slate-200 p-3 rounded-xl mb-4 text-xs text-slate-600">
+                            <strong>💡 Uso Cotidiano:</strong> Es el más natural de usar al hablar coloquialmente sobre cosas que simplemente "no están permitidas por el reglamento".
+                        </div>
+                        <div class="space-y-2">
+                            <h5 class="text-xs font-bold text-slate-400 uppercase tracking-widest">Ejemplos Clave:</h5>
+                            <ul class="text-sm text-slate-700 space-y-1.5 list-disc list-inside">
+                                <li>Oh, look at that sign! We <strong>can't</strong> park here. <span class="text-slate-400 text-xs">(Infracción de tráfico)</span></li>
+                                <li>You <strong>can't</strong> take photos in the museum. <span class="text-slate-400 text-xs">(Regla externa)</span></li>
+                                <li>Sorry, we <strong>can't</strong> sell knives to under-18s. <span class="text-slate-400 text-xs">(Restricción legal del país)</span></li>
+                                <li>You <strong>can't</strong> drive a car in Spain without a license.</li>
+                                <li>I <strong>can't</strong> enter this room; I don't have the keycard.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Not be allowed to -->
+                    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+                        <div class="absolute top-0 left-0 w-2 h-full bg-rose-500"></div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-rose-700 bg-rose-50 px-2.5 py-1 rounded-full">not be allowed to</span>
+                            <span class="text-xs text-slate-400 font-medium">Restricciones Generales / Pasivas</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-800 mb-2">not be allowed to</h4>
+                        <p class="text-slate-600 text-sm mb-4 leading-relaxed">
+                            Se usa para describir **normas generales o restricciones formales**, usualmente impuestas por una autoridad de forma pasiva. Muy útil para el pasado y futuro.
+                        </p>
+                        <div class="bg-yellow-50 border-l-4 border-yellow-400 p-3 rounded-r-xl mb-4 text-xs text-yellow-800">
+                            <strong>🔧 Flexibilidad:</strong> Es genial porque al usar el verbo "to be", se puede aplicar en pasado (I wasn't allowed to) o en futuro (They won't be allowed to).
+                        </div>
+                        <div class="space-y-2">
+                            <h5 class="text-xs font-bold text-slate-400 uppercase tracking-widest">Ejemplos Clave:</h5>
+                            <ul class="text-sm text-slate-700 space-y-1.5 list-disc list-inside">
+                                <li>Visitors <strong>are not allowed to</strong> use flash photography.</li>
+                                <li>Mobile phones <strong>are not allowed to</strong> be used in class. <span class="text-slate-400 text-xs">(Pasiva)</span></li>
+                                <li>We <strong>were not allowed to</strong> speak during the exam. <span class="text-slate-400 text-xs">(Pasado)</span></li>
+                                <li>Will they <strong>be allowed to</strong> bring their pets to the hotel?</li>
+                                <li>He is <strong>not allowed to</strong> drive the company car.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- BLOQUE NUEVO: RINCÓN DE EXCELENCIA FILOLÓGICA (DEBATES AVANZADOS) -->
+            <div class="study-block-group" data-category="advanced-debates">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </span>
+                    <h3 class="text-2xl font-bold text-slate-900">Análisis Crítico & Debates Gramaticales de Élite</h3>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    
+                    <!-- Debate 1: El Giro de Must -->
+                    <div class="bg-gradient-to-br from-slate-900 to-slate-850 text-white rounded-3xl p-6 md:p-8 shadow-xl relative overflow-hidden">
+                        <div class="absolute top-0 right-0 p-4 opacity-10">
+                            <i class="fa-solid fa-shuffle text-8xl"></i>
+                        </div>
+                        <span class="bg-amber-500/20 text-amber-300 text-[10px] font-bold tracking-widest uppercase px-2.5 py-1 rounded-full border border-amber-500/30 mb-4 inline-block">
+                            Efecto Espejo de Polaridad
+                        </span>
+                        <h4 class="text-xl font-bold mb-3 flex items-center gap-2 text-amber-400">
+                            La Paradoja de "Must" en Positivo vs. Negativo
+                        </h4>
+                        <p class="text-slate-300 text-sm mb-4 leading-relaxed">
+                            A diferencia de otros verbos donde el negativo simplemente niega la acción, <code class="bg-slate-800 text-amber-300 px-1 rounded">must</code> sufre un giro conceptual extremo dependiendo de su polaridad:
+                        </p>
+                        <ul class="space-y-4 text-xs text-slate-200">
+                            <li class="bg-slate-800/60 p-3 rounded-xl border border-slate-700">
+                                <strong class="text-emerald-400 block text-sm mb-1">🟢 Forma Positiva (Must) = Mandatario / Obligatorio</strong>
+                                Exige el cumplimiento estricto y afirmativo de una acción. Es tu deber ineludible realizarlo.
+                                <p class="italic text-slate-400 mt-1">"You must wear a helmet." ➜ Es mandatorio que te lo pongas.</p>
+                            </li>
+                            <li class="bg-slate-800/60 p-3 rounded-xl border border-slate-700">
+                                <strong class="text-rose-400 block text-sm mb-1">🔴 Forma Negativa (Must not / Mustn't) = Prohibición Absoluta</strong>
+                                No significa que "no estás obligado", sino que la acción está **vetada por completo** debido a peligros, leyes o moralidad. 
+                                <p class="italic text-slate-400 mt-1">"You mustn't wear shoes inside." ➜ Está prohibido entrar calzado.</p>
+                            </li>
+                        </ul>
+                        <div class="mt-4 p-3 bg-indigo-950/50 rounded-xl border border-indigo-500/30 text-[11px] text-indigo-200 italic">
+                            <strong>⚠️ ¡Error Frecuente B2/C1!</strong> No confundas <code class="text-white">mustn't</code> con <code class="text-white">don't have to</code>. El primero prohíbe; el segundo te da la libertad de elegir (<em>"Up to you!"</em>).
+                        </div>
+                    </div>
+
+                    <!-- Debate 2: El Peso del Reglamento -->
+                    <div class="bg-white border-2 border-indigo-100 rounded-3xl p-6 md:p-8 shadow-md relative overflow-hidden flex flex-col justify-between">
+                        <div>
+                            <span class="bg-indigo-100 text-indigo-800 text-[10px] font-bold tracking-widest uppercase px-2.5 py-1 rounded-full mb-4 inline-block">
+                                El Peso de la Normatividad
+                            </span>
+                            <h4 class="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
+                                ¿Por qué "Not be allowed to" es más exigente que "Must not"?
+                            </h4>
+                            <p class="text-slate-600 text-sm mb-4 leading-relaxed">
+                                Aunque ambos expresan que algo no se puede hacer, en el inglés corporativo, legal y académico, <strong>"not be allowed to" es percibido como una restricción más imponente y rigurosa</strong>. ¿La razón? El origen de la autoridad:
+                            </p>
+                            
+                            <div class="space-y-3">
+                                <div class="flex gap-3">
+                                    <div class="text-indigo-600 text-lg mt-1"><i class="fa-solid fa-user-slash"></i></div>
+                                    <div>
+                                        <h5 class="text-xs font-bold text-slate-800 uppercase">Mustn't (Fuerza Subjetiva o Directa):</h5>
+                                        <p class="text-xs text-slate-500">A menudo nace del propio criterio del hablante o de una advertencia social. Ej: <em>"You mustn't speak to your father like that."</em> (Es una prohibición moral y familiar del emisor).</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-3">
+                                    <div class="text-emerald-600 text-lg mt-1"><i class="fa-solid fa-scale-balanced"></i></div>
+                                    <div>
+                                        <h5 class="text-xs font-bold text-slate-800 uppercase">Not Be Allowed To (Fuerza Objetiva y Sistémica):</h5>
+                                        <p class="text-xs text-slate-500">Se utiliza porque **la legislación, los códigos jurídicos o la normatividad institucional oficial lo establecen de forma escrita**. Despersonaliza al emisor y se apoya enteramente en el marco legal del lugar. Ej: <em>"Visitors are not allowed to touch the assets."</em></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 p-4 bg-emerald-50 rounded-2xl border border-emerald-100 text-xs text-slate-700">
+                            <span class="font-extrabold text-emerald-800 block mb-1">💡 Conclusión Práctica:</span>
+                            Si quieres sonar diplomático pero inflexible (por ejemplo, en un trabajo), usa <strong>"be not allowed to"</strong>. Esto transmite que la regla viene de un estamento superior del que tú simplemente eres vocero, eliminando espacio para debates o quejas.
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECCIÓN 2: LA CHULETA COMPARATIVA -->
+    <section id="tab-cheatsheet" class="tab-content hidden space-y-6">
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-table text-brand-600"></i> La Chuleta Comparativa
+                    </h2>
+                    <p class="text-sm text-slate-500">Visualiza de un solo vistazo el poder, formalidad y tiempos verbales permitidos para cada modal.</p>
+                </div>
+                <!-- Filtros rápidos para la tabla -->
+                <div class="flex flex-wrap gap-2">
+                    <span class="text-xs font-bold text-slate-400 uppercase flex items-center">Filtrar tabla:</span>
+                    <button onclick="filterTable('all')" id="btn-tbl-all" class="table-filter-btn text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-900 text-white">Todos</button>
+                    <button onclick="filterTable('oblig')" id="btn-tbl-oblig" class="table-filter-btn text-xs font-semibold px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100">Obligación</button>
+                    <button onclick="filterTable('no-oblig')" id="btn-tbl-no-oblig" class="table-filter-btn text-xs font-semibold px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100">Sin Obligación</button>
+                    <button onclick="filterTable('prohib')" id="btn-tbl-prohib" class="table-filter-btn text-xs font-semibold px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100">Prohibición</button>
+                </div>
+            </div>
+
+            <!-- Tabla principal responsiva -->
+            <div class="overflow-x-auto rounded-xl border border-slate-200 custom-scrollbar">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50 text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200">
+                            <th class="p-4">Categoría</th>
+                            <th class="p-4">Modal / Frase</th>
+                            <th class="p-4">Significado Principal</th>
+                            <th class="p-4">Tiempos Permitidos</th>
+                            <th class="p-4">Formalidad</th>
+                            <th class="p-4">Ejemplo Clave</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-150 text-sm" id="cheatsheet-table-body">
+                        <!-- OBLIGATION -->
+                        <tr class="table-row-item hover:bg-slate-50/50 transition-colors" data-tbl-cat="oblig">
+                            <td class="p-4"><span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-emerald-100 text-emerald-800 font-bold"><i class="fa-solid fa-circle-exclamation mr-1"></i> Obligación</span></td>
+                            <td class="p-4 font-mono font-bold text-slate-900">have to</td>
+                            <td class="p-4 text-slate-600">Obligación general, impuesta por el entorno o terceras personas.</td>
+                            <td class="p-4 text-slate-600"><span class="bg-blue-50 text-blue-700 px-2 py-0.5 rounded text-xs font-medium">Todos</span> <span class="text-xs text-slate-400">(had to / will have to)</span></td>
+                            <td class="p-4 text-slate-600">Neutral</td>
+                            <td class="p-4 text-slate-700 italic">"I have to brush my teeth three times a day."</td>
+                        </tr>
+                        <tr class="table-row-item hover:bg-slate-50/50 transition-colors" data-tbl-cat="oblig">
+                            <td class="p-4"><span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-emerald-100 text-emerald-800 font-bold"><i class="fa-solid fa-circle-exclamation mr-1"></i> Obligación</span></td>
+                            <td class="p-4 font-mono font-bold text-slate-900">have got to</td>
+                            <td class="p-4 text-slate-600">Obligación fuerte del momento o futuro muy inmediato.</td>
+                            <td class="p-4 text-slate-600"><span class="bg-red-50 text-red-700 px-2 py-0.5 rounded text-xs font-medium">Solo Presente</span></td>
+                            <td class="p-4 text-slate-600">Informal (Hablado)</td>
+                            <td class="p-4 text-slate-700 italic">"I've got to call my mom tonight, it's her birthday."</td>
+                        </tr>
+                        <tr class="table-row-item hover:bg-slate-50/50 transition-colors" data-tbl-cat="oblig">
+                            <td class="p-4"><span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-emerald-100 text-emerald-800 font-bold"><i class="fa-solid fa-circle-exclamation mr-1"></i> Obligación</span></td>
+                            <td class="p-4 font-mono font-bold text-slate-900">need to</td>
+                            <td class="p-4 text-slate-600">Cosas que son necesarias para cumplir un objetivo o meta.</td>
+                            <td class="p-4 text-slate-600"><span class="bg-blue-50 text-blue-700 px-2 py-0.5 rounded text-xs font-medium">Todos</span> <span class="text-xs text-slate-400">(needed / will need)</span></td>
+                            <td class="p-4 text-slate-600">Neutral</td>
+                            <td class="p-4 text-slate-700 italic">"I need to buy milk; we ran out."</td>
+                        </tr>
+                        <tr class="table-row-item hover:bg-slate-50/50 transition-colors" data-tbl-cat="oblig">
+                            <td class="p-4"><span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-emerald-100 text-emerald-800 font-bold"><i class="fa-solid fa-circle-exclamation mr-1"></i> Obligación</span></td>
+                            <td class="p-4 font-mono font-bold text-slate-900">must</td>
+                            <td class="p-4 text-slate-600">Obligación de convicción personal del hablante ("siento que debo").</td>
+                            <td class="p-4 text-slate-600"><span class="bg-red-50 text-red-700 px-2 py-0.5 rounded text-xs font-medium">Solo Presente</span></td>
+                            <td class="p-4 text-slate-600">Medio-Alto</td>
+                            <td class="p-4 text-slate-700 italic">"I must tell you something confidential."</td>
+                        </tr>
+                        <tr class="table-row-item hover:bg-slate-50/50 transition-colors" data-tbl-cat="oblig">
+                            <td class="p-4"><span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-emerald-100 text-emerald-800 font-bold"><i class="fa-solid fa-circle-exclamation mr-1"></i> Obligación</span></td>
+                            <td class="p-4 font-mono font-bold text-slate-900">be required to</td>
+                            <td class="p-4 text-slate-600">Reglas contractuales, leyes oficiales o políticas estrictas corporativas.</td>
+                            <td class="p-4 text-slate-600"><span class="bg-blue-50 text-blue-700 px-2 py-0.5 rounded text-xs font-medium">Todos</span> <span class="text-xs text-slate-400">(is/were/will be required)</span></td>
+                            <td class="p-4 text-slate-600">Formal / Técnico</td>
+                            <td class="p-4 text-slate-700 italic">"Employees are required to wear helmets."</td>
+                        </tr>
+
+                        <!-- NO OBLIGATION -->
+                        <tr class="table-row-item hover:bg-slate-50/50 transition-colors" data-tbl-cat="no-oblig">
+                            <td class="p-4"><span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-indigo-100 text-indigo-800 font-bold"><i class="fa-solid fa-circle-question mr-1"></i> Sin Obligación</span></td>
+                            <td class="p-4 font-mono font-bold text-slate-900">don't have to</td>
+                            <td class="p-4 text-slate-600">No es requerido, pero puedes hacerlo si quieres. <span class="font-bold text-brand-600">(¡Up to you!)</span></td>
+                            <td class="p-4 text-slate-600"><span class="bg-blue-50 text-blue-700 px-2 py-0.5 rounded text-xs font-medium">Todos</span> <span class="text-xs text-slate-400">(didn't have to)</span></td>
+                            <td class="p-4 text-slate-600">Neutral</td>
+                            <td class="p-4 text-slate-700 italic">"You don't have to arrive before 8. It's optional."</td>
+                        </tr>
+                        <tr class="table-row-item hover:bg-slate-50/50 transition-colors" data-tbl-cat="no-oblig">
+                            <td class="p-4"><span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-indigo-100 text-indigo-800 font-bold"><i class="fa-solid fa-circle-question mr-1"></i> Sin Obligación</span></td>
+                            <td class="p-4 font-mono font-bold text-slate-900">don't need to / needn't</td>
+                            <td class="p-4 text-slate-600">No es necesario en absoluto, no se espera de ti, pero puedes hacerlo.</td>
+                            <td class="p-4 text-slate-600"><span class="bg-blue-50 text-blue-700 px-2 py-0.5 rounded text-xs font-medium">Todos</span> <span class="text-xs text-slate-400">(needn't solo pres.)</span></td>
+                            <td class="p-4 text-slate-600">Neutral a Formal</td>
+                            <td class="p-4 text-slate-700 italic">"You don't need to come to the meeting next week."</td>
+                        </tr>
+
+                        <!-- PROHIBITION -->
+                        <tr class="table-row-item hover:bg-slate-50/50 transition-colors" data-tbl-cat="prohib">
+                            <td class="p-4"><span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-rose-100 text-rose-800 font-bold"><i class="fa-solid fa-circle-xmark mr-1"></i> Prohibido</span></td>
+                            <td class="p-4 font-mono font-bold text-slate-900">mustn't</td>
+                            <td class="p-4 text-slate-600">Acción estrictamente no permitida. Común en advertencias y carteles oficiales.</td>
+                            <td class="p-4 text-slate-600"><span class="bg-red-50 text-red-700 px-2 py-0.5 rounded text-xs font-medium">Solo Presente</span></td>
+                            <td class="p-4 text-slate-600">Fuerte / Directo</td>
+                            <td class="p-4 text-slate-700 italic">"Visitors must not park in the staff car park."</td>
+                        </tr>
+                        <tr class="table-row-item hover:bg-slate-50/50 transition-colors" data-tbl-cat="prohib">
+                            <td class="p-4"><span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-rose-100 text-rose-800 font-bold"><i class="fa-solid fa-circle-xmark mr-1"></i> Prohibido</span></td>
+                            <td class="p-4 font-mono font-bold text-slate-900">can't</td>
+                            <td class="p-4 text-slate-600">Cosas contra la ley o las reglas existentes (en las que no tenemos poder).</td>
+                            <td class="p-4 text-slate-600"><span class="bg-blue-50 text-blue-700 px-2 py-0.5 rounded text-xs font-medium">Presente / Pasado</span></td>
+                            <td class="p-4 text-slate-600">Informal a Neutral</td>
+                            <td class="p-4 text-slate-700 italic">"We can't park here. Look at that warning sign."</td>
+                        </tr>
+                        <tr class="table-row-item hover:bg-slate-50/50 transition-colors" data-tbl-cat="prohib">
+                            <td class="p-4"><span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-rose-100 text-rose-800 font-bold"><i class="fa-solid fa-circle-xmark mr-1"></i> Prohibido</span></td>
+                            <td class="p-4 font-mono font-bold text-slate-900">not be allowed to</td>
+                            <td class="p-4 text-slate-600">Reglas formales generales o restricciones pasivas impuestas por autoridad.</td>
+                            <td class="p-4 text-slate-600"><span class="bg-blue-50 text-blue-700 px-2 py-0.5 rounded text-xs font-medium">Todos</span> <span class="text-xs text-slate-400">(wasn't allowed)</span></td>
+                            <td class="p-4 text-slate-600">Formal / Neutral</td>
+                            <td class="p-4 text-slate-700 italic">"Mobile phones are not allowed to be used in class."</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 3: PRÁCTICA INTERACTIVA (50 EJERCICIOS) -->
+    <section id="tab-practice" class="tab-content hidden space-y-6">
+        
+        <!-- Tarjeta de Control del Examen / Práctica -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+            <!-- Panel Lateral de Categorías de Práctica -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+                <h3 class="text-lg font-bold text-slate-900">Selecciona el Tema de Práctica</h3>
+                <p class="text-xs text-slate-500">Hay 5 ejercicios interactivos de cada una de las 10 categorías gramaticales (un total de 50 preguntas).</p>
+                
+                <div class="space-y-1.5 max-h-[380px] overflow-y-auto pr-1 custom-scrollbar" id="quiz-category-selectors">
+                    <!-- Se inyectarán dinámicamente con JS para mantener la lista viva con su estado de completitud -->
+                </div>
+
+                <div class="pt-4 border-t border-slate-100 flex flex-col gap-2">
+                    <button onclick="startRandomExam()" class="w-full bg-slate-950 text-white font-bold py-3 px-4 rounded-xl text-sm hover:bg-slate-800 transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-shuffle"></i> Examen Aleatorio (10 Preguntas)
+                    </button>
+                    <button onclick="resetAllQuizStats()" class="w-full text-slate-500 font-semibold py-2 px-4 rounded-xl text-xs hover:text-red-600 transition-colors">
+                        <i class="fa-solid fa-rotate"></i> Reiniciar todo mi progreso
+                    </button>
+                </div>
+            </div>
+
+            <!-- Panel Central: Área del Quiz Activo -->
+            <div class="lg:col-span-2 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col justify-between min-h-[480px]">
+                
+                <!-- Encabezado del Quiz -->
+                <div class="border-b border-slate-150 pb-4">
+                    <div class="flex justify-between items-center mb-2">
+                        <span id="quiz-active-title" class="text-sm font-extrabold text-brand-600 uppercase tracking-wider">Iniciando Práctica...</span>
+                        <span id="quiz-progress-text" class="text-xs text-slate-400 font-medium">Pregunta 1 de 5</span>
+                    </div>
+                    <!-- Barra de progreso -->
+                    <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                        <div id="quiz-progress-bar" class="bg-brand-600 h-full w-0 transition-all duration-300"></div>
+                    </div>
+                </div>
+
+                <!-- Contenido de la pregunta activa -->
+                <div class="my-6 flex-grow flex flex-col justify-center space-y-6">
+                    <div class="space-y-2">
+                        <span id="quiz-question-instruction" class="text-xs font-semibold text-slate-400 block uppercase tracking-wider">INSTRUCCIÓN:</span>
+                        <p id="quiz-question-text" class="text-lg md:text-xl font-bold text-slate-950 leading-relaxed">
+                            Cargando pregunta...
+                        </p>
+                    </div>
+
+                    <!-- Opciones de respuesta -->
+                    <div class="grid grid-cols-1 gap-3" id="quiz-options-container">
+                        <!-- Botones de opciones generados dinámicamente -->
+                    </div>
+                </div>
+
+                <!-- Pie del Quiz: Retroalimentación y Botón Siguiente -->
+                <div class="border-t border-slate-150 pt-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <!-- Mensaje rápido de acierto/fallo -->
+                    <div id="quiz-feedback-box" class="hidden flex items-start gap-3 p-3 rounded-xl w-full sm:w-auto flex-grow max-w-xl">
+                        <!-- Dinámico con JS -->
+                    </div>
+                    
+                    <!-- Botón para avanzar -->
+                    <button id="quiz-next-btn" disabled onclick="advanceQuiz()" class="w-full sm:w-auto bg-brand-600 text-white disabled:bg-slate-200 disabled:text-slate-400 font-bold py-3 px-6 rounded-xl text-sm hover:bg-brand-700 transition-colors flex items-center justify-center gap-2 whitespace-nowrap">
+                        Siguiente Pregunta <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SECCIÓN 4: MI PROGRESO / ANALYTICS -->
+    <section id="tab-progress" class="tab-content hidden space-y-6">
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+            <h2 class="text-2xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+                <i class="fa-solid fa-chart-line text-brand-600"></i> Tu Progreso en Tiempo Real
+            </h2>
+            <p class="text-slate-500 text-sm mb-6">Mide tu conocimiento general y detecta qué áreas gramaticales debes repasar antes de tu examen de certificación.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <!-- Tarjeta Score Total -->
+                <div class="bg-slate-50 border border-slate-150 rounded-2xl p-5 flex items-center justify-between">
+                    <div>
+                        <span class="text-xs font-bold uppercase text-slate-400 tracking-wider">Preguntas Contestadas</span>
+                        <div class="text-3xl font-extrabold text-slate-900 mt-1" id="stat-total-answered">0 / 50</div>
+                        <p class="text-xs text-slate-500 mt-1">Sigue practicando para completar el 100%.</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-question"></i>
+                    </div>
+                </div>
+
+                <!-- Tarjeta Porcentaje Acierto -->
+                <div class="bg-slate-50 border border-slate-150 rounded-2xl p-5 flex items-center justify-between">
+                    <div>
+                        <span class="text-xs font-bold uppercase text-slate-400 tracking-wider">Tasa de Acierto</span>
+                        <div class="text-3xl font-extrabold text-slate-900 mt-1" id="stat-accuracy">0%</div>
+                        <p class="text-xs text-slate-500 mt-1" id="stat-accuracy-text">Intenta responder sin prisa.</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl" id="stat-accuracy-icon">
+                        <i class="fa-solid fa-percent"></i>
+                    </div>
+                </div>
+
+                <!-- Tarjeta Racha de aprendizaje -->
+                <div class="bg-slate-50 border border-slate-150 rounded-2xl p-5 flex items-center justify-between">
+                    <div>
+                        <span class="text-xs font-bold uppercase text-slate-400 tracking-wider">Nivel de Maestría</span>
+                        <div class="text-3xl font-extrabold text-slate-900 mt-1" id="stat-mastery-level">Novato</div>
+                        <p class="text-xs text-slate-500 mt-1" id="stat-mastery-desc">¡Empieza tu primer test!</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lista de maestría detallada por cada uno de los 10 puntos gramaticales -->
+            <div class="space-y-4">
+                <h3 class="text-lg font-bold text-slate-900">Análisis por Categoría de Modal</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="progress-categories-grid">
+                    <!-- Se inyectará por JS -->
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="bg-white border-t border-slate-200 mt-auto py-6">
+    <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-400 space-y-1">
+        <p>© 2026 English Gramlab Plataforma Educativa - Diseñado para "Obligation and Prohibition"</p>
+        <p class="italic">Práctica estructurada con retroalimentación en tiempo real para exámenes oficiales.</p>
+    </div>
+</footer>
+
+<!-- SCRIPT PRINCIPAL DEL SISTEMA (BASE DE DATOS Y LÓGICA DE CONTROL) -->
+<script>
+    // BASE DE DATOS COMPLETA DE 50 PREGUNTAS (5 por categoría de modal)
+    const quizDatabase = [
+        // CATEGORÍA 1: have to (Obligation)
+        {
+            id: 1,
+            category: "have-to",
+            categoryName: "have to",
+            group: "obligation",
+            instruction: "Selecciona la forma correcta para una obligación general de salud:",
+            question: "To protect your health, you ________ brush your teeth three times a day as suggested by dentists.",
+            options: [
+                "have to",
+                "must to",
+                "has got to",
+                "needn't"
+            ],
+            correct: 0,
+            explanation: "Usamos 'have to' para obligaciones generales de rutina diaria dictadas por recomendaciones sanitarias. Nota: 'must' no lleva 'to' detrás, por lo que 'must to' es incorrecto."
+        },
+        {
+            id: 2,
+            category: "have-to",
+            categoryName: "have to",
+            group: "obligation",
+            instruction: "Completa la obligación en el PASADO:",
+            question: "The library was closed early yesterday, so we ________ study in a nearby café instead.",
+            options: [
+                "must",
+                "have to",
+                "had to",
+                "will have to"
+            ],
+            correct: 2,
+            explanation: "'Had to' es la forma de pasado obligatoria para expresar obligación. Recuerda que 'must' no tiene forma de tiempo pasado."
+        },
+        {
+            id: 3,
+            category: "have-to",
+            categoryName: "have to",
+            group: "obligation",
+            instruction: "Completa la pregunta de obligación general:",
+            question: "________ they ________ wear a specific uniform at their private school?",
+            options: [
+                "Must / to",
+                "Do / have to",
+                "Have / got to",
+                "Are / required"
+            ],
+            correct: 1,
+            explanation: "La estructura interrogativa estándar para obligaciones es 'Do/Does + sujeto + have to + verbo'."
+        },
+        {
+            id: 4,
+            category: "have-to",
+            categoryName: "have to",
+            group: "obligation",
+            instruction: "Completa la obligación en el FUTURO:",
+            question: "If you don't submit your tax return today, you ________ pay a severe penalty tomorrow.",
+            options: [
+                "have to",
+                "will have to",
+                "had to",
+                "has to"
+            ],
+            correct: 1,
+            explanation: "Para el futuro se utiliza la construcción 'will have to'. 'Must' no se puede usar para el futuro lejano o condicionales estructurados."
+        },
+        {
+            id: 5,
+            category: "have-to",
+            categoryName: "have to",
+            group: "obligation",
+            instruction: "Selecciona el modal correcto para tercera persona del singular (He/She):",
+            question: "My brother is an early riser because he ________ wake up at 6:00 AM every morning for his shifts.",
+            options: [
+                "have to",
+                "has to",
+                "has got",
+                "need to"
+            ],
+            correct: 1,
+            explanation: "Para la tercera persona del singular en presente simple, 'have to' se conjuga como 'has to'."
+        },
+
+        // CATEGORÍA 2: have got to (Obligation)
+        {
+            id: 6,
+            category: "have-got-to",
+            categoryName: "have got to",
+            group: "obligation",
+            instruction: "Selecciona el uso adecuado para una fuerte obligación del presente inmediato:",
+            question: "Hurry up! I ________ call my mom tonight, it's her birthday and I cannot forget.",
+            options: [
+                "had got to",
+                "'ve got to",
+                "will have got to",
+                "must to"
+            ],
+            correct: 1,
+            explanation: "'ve got to (have got to) expresa una obligación muy fuerte en el presente. Nota: No existe forma en pasado de esta estructura."
+        },
+        {
+            id: 7,
+            category: "have-got-to",
+            categoryName: "have got to",
+            group: "obligation",
+            instruction: "Completa la recomendación/obligación empática de forma informal:",
+            question: "You ________ see this movie! It is absolutely incredible and everyone is talking about it.",
+            options: [
+                "have got to",
+                "are required to",
+                "needn't",
+                "had to"
+            ],
+            correct: 0,
+            explanation: "'have got to' se utiliza coloquialmente para dar sugerencias con un fuerte matiz de urgencia o recomendación obligada."
+        },
+        {
+            id: 8,
+            category: "have-got-to",
+            categoryName: "have got to",
+            group: "obligation",
+            instruction: "Completa la frase de emergencia en el presente inmediato:",
+            question: "Look at the time! We ________ leave right now or we will miss the last train home.",
+            options: [
+                "have got to",
+                "don't have to",
+                "were allowed to",
+                "will have to go"
+            ],
+            correct: 0,
+            explanation: "Usamos 'have got to' (o su contracción 'we've got to') para expresar una fuerte necesidad urgente e inmediata."
+        },
+        {
+            id: 9,
+            category: "have-got-to",
+            categoryName: "have got to",
+            group: "obligation",
+            instruction: "Identifica la forma de tercera persona singular para 'have got to':",
+            question: "He ________ make up his mind immediately before the offer expires.",
+            options: [
+                "has got to",
+                "have got to",
+                "gots to",
+                "got to"
+            ],
+            correct: 0,
+            explanation: "Para la tercera persona, conjugamos el auxiliar 'has': 'He has got to'."
+        },
+        {
+            id: 10,
+            category: "have-got-to",
+            categoryName: "have got to",
+            group: "obligation",
+            instruction: "Selecciona la forma interrogativa correcta de 'have got to':",
+            question: "________ you ________ leave so early tonight? The party has just started!",
+            options: [
+                "Have / got to",
+                "Do / have got to",
+                "Are / got to",
+                "Did / got to"
+            ],
+            correct: 0,
+            explanation: "La interrogación con 'have got to' se construye invirtiendo el auxiliar 'have': 'Have you got to leave?'."
+        },
+
+        // CATEGORÍA 3: need to (Obligation)
+        {
+            id: 11,
+            category: "need-to",
+            categoryName: "need to",
+            group: "obligation",
+            instruction: "Completa la frase de necesidad material inmediata:",
+            question: "I ________ buy some milk at the supermarket; we ran out completely this morning.",
+            options: [
+                "need to",
+                "needn't",
+                "must to",
+                "am allowed to"
+            ],
+            correct: 0,
+            explanation: "Usamos 'need to' para denotar necesidades básicas u objetivos directos. Al igual que 'have to', necesita el 'to'."
+        },
+        {
+            id: 12,
+            category: "need-to",
+            categoryName: "need to",
+            group: "obligation",
+            instruction: "Expresa un objetivo necesario para lograr algo:",
+            question: "She ________ study extremely hard to pass the medical exam next month.",
+            options: [
+                "needs to",
+                "need",
+                "needs",
+                "needn't to"
+            ],
+            correct: 0,
+            explanation: "Se conjuga en tercera persona añadiendo '-s' en presente ('needs') seguido por el infinitivo con 'to' ('needs to study')."
+        },
+        {
+            id: 13,
+            category: "need-to",
+            categoryName: "need to",
+            group: "obligation",
+            instruction: "Completa con la forma del PASADO de necesidad:",
+            question: "I ________ clear my mind after that long meeting, so I went for a quick walk.",
+            options: [
+                "needed to",
+                "must",
+                "need",
+                "needs to"
+            ],
+            correct: 0,
+            explanation: "'Need' actúa como un verbo regular, por lo que su pasado simple es 'needed to'."
+        },
+        {
+            id: 14,
+            category: "need-to",
+            categoryName: "need to",
+            group: "obligation",
+            instruction: "Completa la necesidad en el FUTURO:",
+            question: "We ________ hire a new developer soon to help with this massive client project.",
+            options: [
+                "will need to",
+                "must to",
+                "have got",
+                "needed to"
+            ],
+            correct: 0,
+            explanation: "Para el futuro con 'need', la estructura es 'will need to'."
+        },
+        {
+            id: 15,
+            category: "need-to",
+            categoryName: "need to",
+            group: "obligation",
+            instruction: "Selecciona la pregunta correcta para comprobar necesidad:",
+            question: "________ you ________ attend that extra training seminar tomorrow?",
+            options: [
+                "Do / need to",
+                "Need / to",
+                "Are / need to",
+                "Has / got to"
+            ],
+            correct: 0,
+            explanation: "Al actuar como verbo normal, la pregunta en presente se hace con el auxiliar Do: 'Do you need to?'."
+        },
+
+        // CATEGORÍA 4: must (Obligation)
+        {
+            id: 16,
+            category: "must",
+            categoryName: "must",
+            group: "obligation",
+            instruction: "Completa la obligación personal con 'must':",
+            question: "I ________ tell you something confidential. Please promise you won't share it.",
+            options: [
+                "must",
+                "must to",
+                "have got",
+                "are required to"
+            ],
+            correct: 0,
+            explanation: "'Must' es un modal puro; NUNCA va seguido de 'to'. La forma correcta es 'I must tell you'."
+        },
+        {
+            id: 17,
+            category: "must",
+            categoryName: "must",
+            group: "obligation",
+            instruction: "Selecciona el matiz correcto de obligación interna:",
+            question: "We ________ visit our grandparents more often; they really miss us.",
+            options: [
+                "must",
+                "are required to",
+                "don't have to",
+                "must to"
+            ],
+            correct: 0,
+            explanation: "Usamos 'must' cuando el sentimiento de obligación surge del propio hablante (obligación personal/moral interna)."
+        },
+        {
+            id: 18,
+            category: "must",
+            categoryName: "must",
+            group: "obligation",
+            instruction: "Identifica el error de tiempo verbal para 'must':",
+            question: "Last year, I ________ sell my car because of financial problems. (Nota: acción en el pasado)",
+            options: [
+                "must",
+                "musted",
+                "had to",
+                "have to"
+            ],
+            correct: 2,
+            explanation: "'Must' SOLO existe en presente. Para obligaciones en el pasado, debemos usar obligatoriamente 'had to'."
+        },
+        {
+            id: 19,
+            category: "must",
+            categoryName: "must",
+            group: "obligation",
+            instruction: "Expresa una fuerte recomendación con 'must':",
+            question: "You ________ try this cake; it is absolutely delicious and I baked it myself!",
+            options: [
+                "must",
+                "needn't",
+                "are required to",
+                "can't"
+            ],
+            correct: 0,
+            explanation: "En inglés, 'must' se usa comúnmente para dar recomendaciones muy entusiastas al oyente."
+        },
+        {
+            id: 20,
+            category: "must",
+            categoryName: "must",
+            group: "obligation",
+            instruction: "Identifica la regla o norma de tráfico estricta:",
+            question: "Drivers ________ stop at a red light to avoid collisions.",
+            options: [
+                "must",
+                "needn't",
+                "are not allowed",
+                "must to"
+            ],
+            correct: 0,
+            explanation: "Las leyes estrictas que imponen una obligación directa en carteles o normas escritas se expresan con 'must' o 'are required to'."
+        },
+
+        // CATEGORÍA 5: be required to (Obligation)
+        {
+            id: 21,
+            category: "be-required-to",
+            categoryName: "be required to",
+            group: "obligation",
+            instruction: "Completa la regla oficial corporativa:",
+            question: "Employees ________ wear protective safety helmets at all times inside the warehouse.",
+            options: [
+                "are required to",
+                "must to",
+                "is required to",
+                "needn't to"
+            ],
+            correct: 0,
+            explanation: "'Employees' es plural, por tanto se conjuga 'are required to' (están obligados/se les requiere)."
+        },
+        {
+            id: 22,
+            category: "be-required-to",
+            categoryName: "be required to",
+            group: "obligation",
+            instruction: "Completa la regla institucional en el PASADO:",
+            question: "Before I started working here, I ________ undergo a thorough background check.",
+            options: [
+                "was required to",
+                "am required to",
+                "must to",
+                "were required to"
+            ],
+            correct: 0,
+            explanation: "Para la primera persona del singular en pasado, conjugamos el verbo to be como 'was required to'."
+        },
+        {
+            id: 23,
+            category: "be-required-to",
+            categoryName: "be required to",
+            group: "obligation",
+            instruction: "Completa el reglamento del aeropuerto de forma formal:",
+            question: "All international passengers ________ present a valid passport at the boarding gate.",
+            options: [
+                "are required to",
+                "have got",
+                "must to",
+                "is required to"
+            ],
+            correct: 0,
+            explanation: "Para normas oficiales generales muy formales y escritas, se prefiere la estructura pasiva formal 'be required to'."
+        },
+        {
+            id: 24,
+            category: "be-required-to",
+            categoryName: "be required to",
+            group: "obligation",
+            instruction: "Completa la regla académica en el FUTURO:",
+            question: "Next semester, students ________ upload their research papers before June 1st.",
+            options: [
+                "will be required to",
+                "will require to",
+                "are requiring to",
+                "must to"
+            ],
+            correct: 0,
+            explanation: "La pasiva de futuro para obligaciones requeridas se construye con 'will be required to'."
+        },
+        {
+            id: 25,
+            category: "be-required-to",
+            categoryName: "be required to",
+            group: "obligation",
+            instruction: "Selecciona la pregunta formal de reglamento laboral:",
+            question: "________ we ________ work overtime during the peak Christmas season?",
+            options: [
+                "Are / required to",
+                "Do / required to",
+                "Must / required",
+                "Have / required to"
+            ],
+            correct: 0,
+            explanation: "La pregunta se estructura con el verbo to be al inicio: 'Are we required to work...?'."
+        },
+
+        // CATEGORÍA 6: don't have to (No Obligation)
+        {
+            id: 26,
+            category: "dont-have-to",
+            categoryName: "don't have to",
+            group: "no-obligation",
+            instruction: "Determina la falta de obligación ('no es necesario pero si quieres hazlo'):",
+            question: "It is Saturday! You ________ wake up before 8:00 AM if you want to sleep in.",
+            options: [
+                "don't have to",
+                "mustn't",
+                "haven't to",
+                "are required to"
+            ],
+            correct: 0,
+            explanation: "El concepto de 'No Obligation' (it is up to you!) se expresa con 'don't have to'. Significa que no es obligatorio, pero eres libre de hacerlo."
+        },
+        {
+            id: 27,
+            category: "dont-have-to",
+            categoryName: "don't have to",
+            group: "no-obligation",
+            instruction: "Completa la falta de obligación en el PASADO:",
+            question: "We ________ work overtime yesterday because the boss solved the issue early.",
+            options: [
+                "didn't have to",
+                "mustn't",
+                "don't have to",
+                "haven't to"
+            ],
+            correct: 0,
+            explanation: "El pasado de 'don't have to' es 'didn't have to'. Significa que no tuvimos la obligación de hacerlo."
+        },
+        {
+            id: 28,
+            category: "dont-have-to",
+            categoryName: "don't have to",
+            group: "no-obligation",
+            instruction: "Completa la frase con tercera persona singular:",
+            question: "She ________ buy a ticket because she is on the VIP guest list.",
+            options: [
+                "doesn't have to",
+                "don't have to",
+                "mustn't",
+                "hasn't to"
+            ],
+            correct: 0,
+            explanation: "Para la tercera persona singular, la negación se realiza con 'doesn't have to'."
+        },
+        {
+            id: 29,
+            category: "dont-have-to",
+            categoryName: "don't have to",
+            group: "no-obligation",
+            instruction: "Identifica la opción opcional ('up to you'):",
+            question: "You ________ bring any drinks to my dinner party; I've already bought plenty.",
+            options: [
+                "don't have to",
+                "must not",
+                "can't",
+                "are not allowed to"
+            ],
+            correct: 0,
+            explanation: "Traer bebidas no es obligatorio, pero si quieres puedes. Esto es 'don't have to' (¡Up to you!). 'Mustn't' y 'can't' significarían que está terminantemente prohibido llevar bebidas."
+        },
+        {
+            id: 30,
+            category: "dont-have-to",
+            categoryName: "don't have to",
+            group: "no-obligation",
+            instruction: "Identifica la diferencia entre prohibición y falta de obligación:",
+            question: "At this resort, dress code is casual. You ________ wear a tie, but some guests do.",
+            options: [
+                "don't have to",
+                "mustn't",
+                "can't",
+                "aren't allowed to"
+            ],
+            correct: 0,
+            explanation: "Como algunos clientes lo hacen voluntariamente, no está prohibido. Por ende, la respuesta correcta es 'don't have to' (opcional)."
+        },
+
+        // CATEGORÍA 7: don't need to / needn't (No Obligation)
+        {
+            id: 31,
+            category: "dont-need-to",
+            categoryName: "don't need to / needn't",
+            group: "no-obligation",
+            instruction: "Expresa la falta de necesidad con la estructura de infinitivo normal:",
+            question: "You ________ come to the meeting next week as your project phase is fully finished.",
+            options: [
+                "don't need to",
+                "needn't to",
+                "mustn't",
+                "haven't to"
+            ],
+            correct: 0,
+            explanation: "La forma habitual es 'don't need to'. Nota importante: la forma corta 'needn't' NO lleva 'to' detrás."
+        },
+        {
+            id: 32,
+            category: "dont-need-to",
+            categoryName: "don't need to / needn't",
+            group: "no-obligation",
+            instruction: "Expresa falta de necesidad usando 'needn't' (modal sin to):",
+            question: "She ________ worry about her exam grades; she is already a straight-A student.",
+            options: [
+                "needn't",
+                "needn't to",
+                "doesn't need",
+                "don't need to"
+            ],
+            correct: 0,
+            explanation: "'Needn't' se usa como modal puro. No lleva 'to' ni añade '-s' para la tercera persona. Por lo tanto, 'She needn't worry' es correcto."
+        },
+        {
+            id: 33,
+            category: "dont-need-to",
+            categoryName: "don't need to / needn't",
+            group: "no-obligation",
+            instruction: "Completa la falta de necesidad con un día festivo:",
+            question: "I ________ work next Monday! It is a beautiful national holiday and I'm sleeping in.",
+            options: [
+                "don't need to",
+                "needn't to",
+                "must not",
+                "am required to"
+            ],
+            correct: 0,
+            explanation: "Usamos 'don't need to' para decir que la acción de trabajar no es necesaria ni obligatoria ese día."
+        },
+        {
+            id: 34,
+            category: "dont-need-to",
+            categoryName: "don't need to / needn't",
+            group: "no-obligation",
+            instruction: "Completa la frase de falta de necesidad económica:",
+            question: "Peter ________ worry about money because he inherited a massive fortune.",
+            options: [
+                "doesn't need to",
+                "don't need to",
+                "needn't to",
+                "mustn't"
+            ],
+            correct: 0,
+            explanation: "Para tercera persona, la negación del verbo léxico es 'doesn't need to'."
+        },
+        {
+            id: 35,
+            category: "dont-need-to",
+            categoryName: "don't need to / needn't",
+            group: "no-obligation",
+            instruction: "Completa con el modal puro de falta de necesidad en cartel o aviso directo:",
+            question: "You ________ buy a ticket in advance; they are easily purchased at the entrance.",
+            options: [
+                "needn't",
+                "don't need",
+                "mustn't to",
+                "haven't to"
+            ],
+            correct: 0,
+            explanation: "'needn't' es gramaticalmente correcto aquí como modal puro (sin 'to' y seguido de infinitivo)."
+        },
+
+        // CATEGORÍA 8: mustn't (Prohibition)
+        {
+            id: 36,
+            category: "mustnt",
+            categoryName: "mustn't",
+            group: "prohibition",
+            instruction: "Completa la señal pública estricta de prohibición:",
+            question: "Attention: Visitors ________ park in the designated staff car park under threat of towing.",
+            options: [
+                "must not",
+                "don't have to",
+                "needn't",
+                "aren't required to"
+            ],
+            correct: 0,
+            explanation: "Las prohibiciones estrictas escritas en carteles y avisos públicos se expresan mediante 'must not' o 'mustn't'."
+        },
+        {
+            id: 37,
+            category: "mustnt",
+            categoryName: "mustn't",
+            group: "prohibition",
+            instruction: "Completa la prohibición de carácter moral o personal fuerte:",
+            question: "You ________ say such mean and hurtful things to your younger sister.",
+            options: [
+                "mustn't",
+                "don't have to",
+                "needn't",
+                "aren't allowed to"
+            ],
+            correct: 0,
+            explanation: "Usamos 'mustn't' para prohibiciones de tipo social, personal o moral directo dictadas por el hablante."
+        },
+        {
+            id: 38,
+            category: "mustnt",
+            categoryName: "mustn't",
+            group: "prohibition",
+            instruction: "Completa la norma de seguridad estricta del aeropuerto:",
+            question: "Security Warning: Baggage ________ be left unattended anywhere inside the terminal.",
+            options: [
+                "must not",
+                "doesn't have to",
+                "needn't",
+                "can't to"
+            ],
+            correct: 0,
+            explanation: "Por razones de seguridad nacional, dejar equipaje está terminantemente prohibido, lo cual se indica formalmente con 'must not'."
+        },
+        {
+            id: 39,
+            category: "mustnt",
+            categoryName: "mustn't",
+            group: "prohibition",
+            instruction: "Completa la norma de un hotel o comunidad:",
+            question: "Guests ________ make noise in the corridors after 10 p.m. to respect others.",
+            options: [
+                "must not",
+                "don't have to",
+                "needn't",
+                "doesn't need to"
+            ],
+            correct: 0,
+            explanation: "Se trata de una regla explícita del establecimiento, por lo que se usa 'must not'."
+        },
+        {
+            id: 40,
+            category: "mustnt",
+            categoryName: "mustn't",
+            group: "prohibition",
+            instruction: "Determina la prohibición física de preservación artística:",
+            question: "You ________ touch these ancient paintings; they are extremely fragile.",
+            options: [
+                "must not",
+                "don't have to",
+                "needn't",
+                "are allowed to"
+            ],
+            correct: 0,
+            explanation: "Hacerlo dañaría la obra de arte, por lo que es una prohibición absoluta expresada con 'must not'."
+        },
+
+        // CATEGORÍA 9: can't (Prohibition)
+        {
+            id: 41,
+            category: "cant",
+            categoryName: "can't",
+            group: "prohibition",
+            instruction: "Completa la prohibición basada en una señal que acabas de ver:",
+            question: "What does that warning sign say? Oh, we ________ park our car here.",
+            options: [
+                "can't",
+                "mustn't to",
+                "don't have to",
+                "needn't"
+            ],
+            correct: 0,
+            explanation: "Usamos 'can't' de forma muy común para reportar que algo está prohibido por normas que nosotros no hemos creado."
+        },
+        {
+            id: 42,
+            category: "cant",
+            categoryName: "can't",
+            group: "prohibition",
+            instruction: "Completa la norma estricta del museo:",
+            question: "You ________ take photos inside the gallery. The staff members are really strict about it.",
+            options: [
+                "can't",
+                "don't have to",
+                "needn't",
+                "are allowed to"
+            ],
+            correct: 0,
+            explanation: "'Can't' es la forma habitual y conversacional para decir que una regla externa prohíbe una acción."
+        },
+        {
+            id: 43,
+            category: "cant",
+            categoryName: "can't",
+            group: "prohibition",
+            instruction: "Completa la prohibición de carácter estrictamente legal:",
+            question: "We ________ sell cigarettes or knives to anyone under 18 years old. It's against the law.",
+            options: [
+                "can't",
+                "don't have to",
+                "needn't to",
+                "must to not"
+            ],
+            correct: 0,
+            explanation: "Para cosas que son ilegales (contra la ley del país), 'can't' es el modal por excelencia."
+        },
+        {
+            id: 44,
+            category: "cant",
+            categoryName: "can't",
+            group: "prohibition",
+            instruction: "Expresa una prohibición legal de circulación vial:",
+            question: "You ________ drive a vehicle in Spain if you don't possess a valid driving license.",
+            options: [
+                "can't",
+                "don't have to",
+                "needn't",
+                "are allowed to"
+            ],
+            correct: 0,
+            explanation: "Es una infracción grave del código de circulación, por lo que está prohibido ('can't')."
+        },
+        {
+            id: 45,
+            category: "cant",
+            categoryName: "can't",
+            group: "prohibition",
+            instruction: "Completa la norma del examen escolar:",
+            question: "We ________ use our calculators during this math test; it's considered cheating.",
+            options: [
+                "can't",
+                "don't have to",
+                "needn't",
+                "are required to"
+            ],
+            correct: 0,
+            explanation: "Las reglas de los exámenes prohíben calculadoras. Se reporta con 'can't'."
+        },
+
+        // CATEGORÍA 10: not be allowed to (Prohibition)
+        {
+            id: 46,
+            category: "not-be-allowed-to",
+            categoryName: "not be allowed to",
+            group: "prohibition",
+            instruction: "Completa la restricción pasiva general formal:",
+            question: "Visitors ________ use flash photography inside the historical cathedral.",
+            options: [
+                "are not allowed to",
+                "is not allowed to",
+                "mustn't to",
+                "don't have to"
+            ],
+            correct: 0,
+            explanation: "'Visitors' es plural, por lo que se utiliza la pasiva en plural 'are not allowed to' (no se les permite)."
+        },
+        {
+            id: 47,
+            category: "not-be-allowed-to",
+            categoryName: "not be allowed to",
+            group: "prohibition",
+            instruction: "Completa la regla restrictiva de un aula:",
+            question: "Mobile phones ________ be used in class under any circumstances.",
+            options: [
+                "are not allowed to",
+                "mustn't to",
+                "don't need to",
+                "are not required"
+            ],
+            correct: 0,
+            explanation: "La estructura formal pasiva correcta para una regla generalizada es 'are not allowed to'."
+        },
+        {
+            id: 48,
+            category: "not-be-allowed-to",
+            categoryName: "not be allowed to",
+            group: "prohibition",
+            instruction: "Completa la restricción formal en el PASADO:",
+            question: "When I was in boarding school, we ________ watch television on weekdays.",
+            options: [
+                "were not allowed to",
+                "are not allowed to",
+                "wasn't allowed to",
+                "must not to"
+            ],
+            correct: 0,
+            explanation: "Al hablar en pasado de 'we' (plural), el verbo to be se conjuga como 'were not allowed to'."
+        },
+        {
+            id: 49,
+            category: "not-be-allowed-to",
+            categoryName: "not be allowed to",
+            group: "prohibition",
+            instruction: "Completa la prohibición de mascotas en zona pública:",
+            question: "Dogs and other pets ________ enter this public swimming pool area.",
+            options: [
+                "are not allowed to",
+                "don't have to",
+                "needn't",
+                "are not requiring to"
+            ],
+            correct: 0,
+            explanation: "Es una restricción oficial higiénica formal, indicada con 'are not allowed to'."
+        },
+        {
+            id: 50,
+            category: "not-be-allowed-to",
+            categoryName: "not be allowed to",
+            group: "prohibition",
+            instruction: "Completa la pregunta sobre autorización en el futuro:",
+            question: "________ we ________ park our bicycles inside the library lobby?",
+            options: [
+                "Will / be allowed to",
+                "Are / allowed to",
+                "Do / allow to",
+                "Did / allowed to"
+            ],
+            correct: 0,
+            explanation: "La interrogación de autorización futura se estructura con 'Will + sujeto + be allowed to'."
+        }
+    ];
+
+    // ESTADO DE LA APLICACIÓN
+    let currentQuizList = [];
+    let currentQuestionIndex = 0;
+    let userAnswers = {}; // Mapea id_pregunta -> { selectedIndex, isCorrect }
+    let selectedTheme = 'all'; // Filtro actual de estudio o práctica
+    let activeQuizMode = 'category'; // 'category' o 'random'
+    let activeCategoryFilter = 'have-to'; // Categoría activa para test por temas
+
+    // Al cargar la página, inicializa la interfaz
+    window.onload = function() {
+        loadProgressFromStorage();
+        renderQuizCategories();
+        startCategoryPractice('have-to'); // Iniciar por defecto con la primera categoría
+        updateProgressPanel();
+    }
+
+    // GESTIÓN DE PESTAÑAS (TABS)
+    function switchTab(tabId) {
+        // Ocultar todas las pestañas
+        document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+        document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+        // Actualizar diseño de botones de navegación (Escritorio)
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.classList.remove('bg-white', 'text-brand-700', 'shadow-sm', 'font-semibold');
+            btn.classList.add('text-slate-600', 'hover:text-slate-900', 'font-medium');
+        });
+        const activeBtn = document.getElementById(`tab-${tabId}-btn`);
+        if (activeBtn) {
+            activeBtn.classList.add('bg-white', 'text-brand-700', 'shadow-sm', 'font-semibold');
+            activeBtn.classList.remove('text-slate-600', 'hover:text-slate-900', 'font-medium');
+        }
+
+        // Actualizar navegación Móvil
+        document.querySelectorAll('.mob-tab-btn').forEach(btn => {
+            btn.classList.remove('text-brand-600', 'font-semibold');
+            btn.classList.add('text-slate-500');
+        });
+        const activeMobBtn = document.getElementById(`mob-tab-${tabId}-btn`);
+        if (activeMobBtn) {
+            activeMobBtn.classList.add('text-brand-600', 'font-semibold');
+            activeMobBtn.classList.remove('text-slate-500');
+        }
+
+        // Si entramos a la pestaña de progreso, refrescar estadísticas
+        if (tabId === 'progress') {
+            updateProgressPanel();
+        }
+    }
+
+    // FILTROS DE GUÍA DE ESTUDIO
+    function filterStudyCards(category) {
+        document.querySelectorAll('.study-filter-btn').forEach(btn => {
+            btn.classList.remove('bg-brand-100', 'text-brand-700', 'font-semibold');
+            btn.classList.add('text-slate-600', 'hover:bg-slate-100', 'font-medium');
+        });
+        document.getElementById(`btn-study-${category}`).classList.add('bg-brand-100', 'text-brand-700', 'font-semibold');
+
+        const blocks = document.querySelectorAll('.study-block-group');
+        blocks.forEach(block => {
+            if (category === 'all' || block.getAttribute('data-category') === category) {
+                block.classList.remove('hidden');
+            } else {
+                block.classList.add('hidden');
+            }
+        });
+    }
+
+    // FILTROS DE LA CHULETA (TABLA COMPARATIVA)
+    function filterTable(category) {
+        document.querySelectorAll('.table-filter-btn').forEach(btn => {
+            btn.classList.remove('bg-slate-900', 'text-white');
+            btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+        });
+        document.getElementById(`btn-tbl-${category}`).classList.add('bg-slate-900', 'text-white');
+
+        const rows = document.querySelectorAll('.table-row-item');
+        rows.forEach(row => {
+            if (category === 'all' || row.getAttribute('data-tbl-cat') === category) {
+                row.classList.remove('hidden');
+            } else {
+                row.classList.add('hidden');
+            }
+        });
+    }
+
+    // RENDERIZAR MENÚ DE CATEGORÍAS DEL QUIZ
+    function renderQuizCategories() {
+        const container = document.getElementById('quiz-category-selectors');
+        container.innerHTML = '';
+
+        // Agrupar preguntas por categoría única
+        const categories = [
+            { id: 'have-to', name: 'have to', group: 'Obligación' },
+            { id: 'have-got-to', name: 'have got to', group: 'Obligación' },
+            { id: 'need-to', name: 'need to', group: 'Obligación' },
+            { id: 'must', name: 'must', group: 'Obligación' },
+            { id: 'be-required-to', name: 'be required to', group: 'Obligación' },
+            { id: 'dont-have-to', name: 'don\'t have to', group: 'Sin Obligación' },
+            { id: 'dont-need-to', name: 'don\'t need / needn\'t', group: 'Sin Obligación' },
+            { id: 'mustnt', name: 'mustn\'t', group: 'Prohibición' },
+            { id: 'cant', name: 'can\'t', group: 'Prohibición' },
+            { id: 'not-be-allowed-to', name: 'not be allowed to', group: 'Prohibición' },
+        ];
+
+        categories.forEach(cat => {
+            // Contar cuántas preguntas de esta categoría han sido respondidas correctamente
+            const catQuestions = quizDatabase.filter(q => q.category === cat.id);
+            const totalInCat = catQuestions.length;
+            let correctInCat = 0;
+            let completedInCat = 0;
+
+            catQuestions.forEach(q => {
+                if (userAnswers[q.id]) {
+                    completedInCat++;
+                    if (userAnswers[q.id].isCorrect) correctInCat++;
+                }
+            });
+
+            const isActive = (activeQuizMode === 'category' && activeCategoryFilter === cat.id);
+            const activeClasses = isActive 
+                ? 'bg-brand-600 text-white shadow-md' 
+                : 'bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-200';
+
+            const badgeBg = isActive ? 'bg-brand-500 text-white' : 'bg-slate-200 text-slate-700';
+
+            const itemHtml = `
+                <button onclick="startCategoryPractice('${cat.id}')" class="w-full text-left p-3 rounded-xl transition-all duration-150 flex items-center justify-between gap-2 text-xs font-semibold ${activeClasses}">
+                    <div class="flex flex-col">
+                        <span class="opacity-75 text-[9px] uppercase tracking-wider">${cat.group}</span>
+                        <span class="text-sm font-bold tracking-tight">${cat.name}</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="px-2 py-0.5 rounded-full text-[10px] ${badgeBg}">
+                            ${correctInCat}/${totalInCat} Aciertos
+                        </span>
+                        ${correctInCat === totalInCat ? '<i class="fa-solid fa-circle-check text-emerald-500 text-sm"></i>' : ''}
+                    </div>
+                </button>
+            `;
+            container.innerHTML += itemHtml;
+        });
+    }
+
+    // INICIAR PRÁCTICA POR CATEGORÍA SELECCIONADA (5 EJERCICIOS DE LA CATEGORÍA)
+    function startCategoryPractice(categoryId) {
+        activeQuizMode = 'category';
+        activeCategoryFilter = categoryId;
+        
+        // Filtrar las 5 preguntas correspondientes
+        currentQuizList = quizDatabase.filter(q => q.category === categoryId);
+        currentQuestionIndex = 0;
+
+        renderQuizCategories();
+        loadQuestion(currentQuestionIndex);
+    }
+
+    // INICIAR EXAMEN ALEATORIO (10 PREGUNTAS MIXTAS)
+    function startRandomExam() {
+        activeQuizMode = 'random';
+        
+        // Mezclar todas las preguntas del banco y sacar exactamente 10
+        const shuffled = [...quizDatabase].sort(() => 0.5 - Math.random());
+        currentQuizList = shuffled.slice(0, 10);
+        currentQuestionIndex = 0;
+
+        // Desmarcar selecciones activas del panel lateral
+        document.querySelectorAll('#quiz-category-selectors button').forEach(btn => {
+            btn.className = "w-full text-left p-3 rounded-xl transition-all duration-150 flex items-center justify-between gap-2 text-xs font-semibold bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-200";
+        });
+
+        loadQuestion(currentQuestionIndex);
+    }
+
+    // MOSTRAR LA PREGUNTA EN PANTALLA
+    function loadQuestion(index) {
+        if (!currentQuizList || currentQuizList.length === 0) return;
+
+        const q = currentQuizList[index];
+        
+        // Actualizar encabezados de textos
+        const label = activeQuizMode === 'random' ? `Examen Mixto` : `Categoría: ${q.categoryName}`;
+        document.getElementById('quiz-active-title').innerText = label;
+        document.getElementById('quiz-progress-text').innerText = `Pregunta ${index + 1} de ${currentQuizList.length}`;
+        
+        // Animar barra de progreso
+        const progressPercent = ((index) / currentQuizList.length) * 100;
+        document.getElementById('quiz-progress-bar').style.width = `${progressPercent}%`;
+
+        // Colocar texto e instrucción
+        document.getElementById('quiz-question-instruction').innerText = `INSTRUCCIÓN: ${q.instruction}`;
+        document.getElementById('quiz-question-text').innerText = q.question;
+
+        // Limpiar contenedor de opciones de respuesta
+        const optionsBox = document.getElementById('quiz-options-container');
+        optionsBox.innerHTML = '';
+
+        // Ocultar caja de retroalimentación
+        const feedbackBox = document.getElementById('quiz-feedback-box');
+        feedbackBox.classList.add('hidden');
+
+        // Desactivar el botón Siguiente hasta que el usuario elija
+        const nextBtn = document.getElementById('quiz-next-btn');
+        nextBtn.disabled = true;
+        nextBtn.innerText = index === currentQuizList.length - 1 ? "Finalizar Test" : "Siguiente Pregunta";
+
+        // Renderizar opciones
+        q.options.forEach((option, idx) => {
+            const btn = document.createElement('button');
+            btn.className = "quiz-opt-btn w-full text-left p-4 rounded-xl border-2 border-slate-200 hover:border-brand-300 hover:bg-slate-50 transition-all font-medium text-sm flex items-center justify-between group";
+            btn.innerHTML = `
+                <span>${option}</span>
+                <span class="w-5 h-5 rounded-full border border-slate-300 flex items-center justify-center text-xs group-hover:border-brand-500 font-bold text-slate-400">
+                    ${String.fromCharCode(65 + idx)}
+                </span>
+            `;
+            btn.onclick = () => selectOption(idx);
+            optionsBox.appendChild(btn);
+        });
+
+        // Si ya había respondido esta pregunta antes en este mismo intento (por ejemplo, si volvemos o algo, aunque el flujo es lineal)
+        // se puede bloquear, pero para mantenerlo interactivo y evaluable, dejamos que responda de nuevo.
+    }
+
+    // SELECCIÓN DE RESPUESTA POR EL USUARIO
+    function selectOption(selectedIdx) {
+        const q = currentQuizList[currentQuestionIndex];
+        const optionsBox = document.getElementById('quiz-options-container');
+        const buttons = optionsBox.getElementsByTagName('button');
+
+        // Deshabilitar todos los botones para que no pueda cambiar de opción
+        for (let i = 0; i < buttons.length; i++) {
+            buttons[i].disabled = true;
+            buttons[i].classList.remove('hover:border-brand-300', 'hover:bg-slate-50');
+        }
+
+        const isCorrect = (selectedIdx === q.correct);
+
+        // Guardar resultado del usuario en el estado global
+        userAnswers[q.id] = {
+            selectedIndex: selectedIdx,
+            isCorrect: isCorrect
+        };
+        saveProgressToStorage();
+
+        // Estilizar botones de acierto o fallo
+        for (let i = 0; i < buttons.length; i++) {
+            if (i === q.correct) {
+                // Correcta siempre en verde
+                buttons[i].className = "w-full text-left p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold text-sm flex items-center justify-between";
+                buttons[i].innerHTML += `<i class="fa-solid fa-circle-check text-emerald-600 text-lg"></i>`;
+            } else if (i === selectedIdx && !isCorrect) {
+                // Si el usuario falló, marcar su opción en rojo
+                buttons[i].className = "w-full text-left p-4 rounded-xl border-2 border-rose-500 bg-rose-50 text-rose-950 font-semibold text-sm flex items-center justify-between";
+                buttons[i].innerHTML += `<i class="fa-solid fa-circle-xmark text-rose-600 text-lg"></i>`;
+            }
+        }
+
+        // Mostrar caja de explicación interactiva
+        const feedbackBox = document.getElementById('quiz-feedback-box');
+        feedbackBox.classList.remove('hidden');
+
+        if (isCorrect) {
+            feedbackBox.className = "flex items-start gap-3 p-4 rounded-xl w-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs leading-relaxed";
+            feedbackBox.innerHTML = `
+                <div class="p-1 bg-emerald-500 text-white rounded-lg flex items-center justify-center text-xs w-6 h-6 shrink-0 mt-0.5"><i class="fa-solid fa-check"></i></div>
+                <div>
+                    <strong class="text-sm font-bold block mb-1">¡Excelente respuesta! Correcto.</strong>
+                    ${q.explanation}
+                </div>
+            `;
+        } else {
+            feedbackBox.className = "flex items-start gap-3 p-4 rounded-xl w-full bg-rose-50 border border-rose-200 text-rose-800 text-xs leading-relaxed";
+            feedbackBox.innerHTML = `
+                <div class="p-1 bg-rose-500 text-white rounded-lg flex items-center justify-center text-xs w-6 h-6 shrink-0 mt-0.5"><i class="fa-solid fa-xmark"></i></div>
+                <div>
+                    <strong class="text-sm font-bold block mb-1">Respuesta incorrecta.</strong>
+                    ${q.explanation}
+                </div>
+            `;
+        }
+
+        // Habilitar botón de continuar
+        const nextBtn = document.getElementById('quiz-next-btn');
+        nextBtn.disabled = false;
+
+        // Renderizar lista lateral de nuevo para actualizar progresos visibles
+        renderQuizCategories();
+    }
+
+    // AVANZAR A LA SIGUIENTE PREGUNTA O FINALIZAR
+    function advanceQuiz() {
+        currentQuestionIndex++;
+
+        if (currentQuestionIndex < currentQuizList.length) {
+            loadQuestion(currentQuestionIndex);
+        } else {
+            // Fin del test actual
+            showQuizSummary();
+        }
+    }
+
+    // MOSTRAR RESUMEN DEL TEST
+    function showQuizSummary() {
+        // Contar aciertos de este bloque de test
+        let correctCount = 0;
+        currentQuizList.forEach(q => {
+            if (userAnswers[q.id] && userAnswers[q.id].isCorrect) correctCount++;
+        });
+
+        const percent = Math.round((correctCount / currentQuizList.length) * 100);
+
+        // Diseñar un modal de resumen interactivo en lugar del canvas de preguntas
+        const container = document.getElementById('quiz-options-container');
+        document.getElementById('quiz-question-instruction').innerText = "RESULTADOS DEL EXAMEN:";
+        
+        let headerMessage = "";
+        let colorTheme = "";
+        let iconHtml = "";
+
+        if (percent === 100) {
+            headerMessage = "¡Puntuación Perfecta! Eres un maestro absoluto.";
+            colorTheme = "text-emerald-600 bg-emerald-50 border-emerald-200";
+            iconHtml = `<i class="fa-solid fa-trophy text-5xl text-amber-500 mb-2"></i>`;
+        } else if (percent >= 70) {
+            headerMessage = "¡Excelente trabajo! Vas por muy buen camino.";
+            colorTheme = "text-brand-600 bg-brand-50 border-brand-200";
+            iconHtml = `<i class="fa-solid fa-medal text-5xl text-indigo-500 mb-2"></i>`;
+        } else {
+            headerMessage = "Buen intento. Revisa los apuntes y vuelve a probar.";
+            colorTheme = "text-amber-600 bg-amber-50 border-amber-200";
+            iconHtml = `<i class="fa-solid fa-graduation-cap text-5xl text-slate-400 mb-2"></i>`;
+        }
+
+        document.getElementById('quiz-question-text').innerHTML = `
+            <div class="flex flex-col items-center justify-center text-center p-6 border rounded-2xl ${colorTheme} space-y-2 my-2">
+                ${iconHtml}
+                <h4 class="text-xl font-bold">${headerMessage}</h4>
+                <div class="text-4xl font-extrabold my-2">${correctCount} / ${currentQuizList.length} Aciertos</div>
+                <p class="text-xs opacity-90 font-medium">Has completado con éxito este set. Tu precisión ha sido del ${percent}%.</p>
+            </div>
+        `;
+
+        optionsBox = document.getElementById('quiz-options-container');
+        optionsBox.innerHTML = `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+                <button onclick="restartActiveTest()" class="bg-brand-600 text-white font-bold py-3 px-4 rounded-xl text-xs hover:bg-brand-700 transition-colors flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-rotate-right"></i> Repetir este Test
+                </button>
+                <button onclick="switchTab('progress')" class="bg-slate-900 text-white font-bold py-3 px-4 rounded-xl text-xs hover:bg-slate-800 transition-colors flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-chart-line"></i> Ver Mi Progreso Detallado
+                </button>
+            </div>
+        `;
+
+        // Colocar la barra al 100%
+        document.getElementById('quiz-progress-bar').style.width = `100%`;
+        document.getElementById('quiz-progress-text').innerText = "Completado";
+
+        // Desactivar botón Siguiente y Feedback
+        document.getElementById('quiz-next-btn').disabled = true;
+        document.getElementById('quiz-feedback-box').classList.add('hidden');
+
+        // Actualizar estadísticas globales
+        updateProgressPanel();
+    }
+
+    // REINICIAR TEST ACTIVO
+    function restartActiveTest() {
+        currentQuestionIndex = 0;
+        loadQuestion(currentQuestionIndex);
+    }
+
+    // GESTIÓN DE PROGRESS Y ANALÍTICAS DEL ALUMNO
+    function updateProgressPanel() {
+        // Total contestadas
+        const answeredIds = Object.keys(userAnswers);
+        const totalAnswered = answeredIds.length;
+        document.getElementById('stat-total-answered').innerText = `${totalAnswered} / 50`;
+
+        // Calcular precisión
+        let correctCount = 0;
+        answeredIds.forEach(id => {
+            if (userAnswers[id] && userAnswers[id].isCorrect) correctCount++;
+        });
+
+        const accuracy = totalAnswered > 0 ? Math.round((correctCount / totalAnswered) * 100) : 0;
+        document.getElementById('stat-accuracy').innerText = `${accuracy}%`;
+
+        // Modificar estética según precisión
+        const accText = document.getElementById('stat-accuracy-text');
+        const accIcon = document.getElementById('stat-accuracy-icon');
+        if (accuracy >= 85) {
+            accText.innerText = "¡Nivel de precisión sobresaliente!";
+            accIcon.className = "w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl";
+        } else if (accuracy >= 65) {
+            accText.innerText = "Buen nivel. Sigue así.";
+            accIcon.className = "w-12 h-12 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center text-xl";
+        } else {
+            accText.innerText = "Se recomienda repasar apuntes.";
+            accIcon.className = "w-12 h-12 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-xl";
+        }
+
+        // Nivel de maestría
+        const levelElement = document.getElementById('stat-mastery-level');
+        const levelDesc = document.getElementById('stat-mastery-desc');
+        if (correctCount >= 45) {
+            levelElement.innerText = "C2 - Experto";
+            levelDesc.innerText = "¡Has dominado el 4B por completo!";
+        } else if (correctCount >= 35) {
+            levelElement.innerText = "C1 - Avanzado";
+            levelDesc.innerText = "Dominas la gran mayoría de modales.";
+        } else if (correctCount >= 20) {
+            levelElement.innerText = "B2 - Intermedio";
+            levelDesc.innerText = "Tienes una base sólida pero hay fallos.";
+        } else if (correctCount > 0) {
+            levelElement.innerText = "B1 - Principiante";
+            levelDesc.innerText = "Sigue entrenando para subir de nivel.";
+        } else {
+            levelElement.innerText = "Sin iniciar";
+            levelDesc.innerText = "Completa un test de práctica.";
+        }
+
+        // Renderizar barra detallada por categoría
+        const gridContainer = document.getElementById('progress-categories-grid');
+        gridContainer.innerHTML = '';
+
+        const categories = [
+            { id: 'have-to', name: 'have to (Obligación general)' },
+            { id: 'have-got-to', name: 'have got to (Obligación temporal)' },
+            { id: 'need-to', name: 'need to (Necesidad de meta)' },
+            { id: 'must', name: 'must (Obligación personal)' },
+            { id: 'be-required-to', name: 'be required to (Regla oficial)' },
+            { id: 'dont-have-to', name: 'don\'t have to (Falta de obligación)' },
+            { id: 'dont-need-to', name: 'don\'t need / needn\'t (Falta necesidad)' },
+            { id: 'mustnt', name: 'mustn\'t (Prohibición estricta)' },
+            { id: 'cant', name: 'can\'t (Prohibición legal)' },
+            { id: 'not-be-allowed-to', name: 'not be allowed to (Restricción)' },
+        ];
+
+        categories.forEach(cat => {
+            const catQuestions = quizDatabase.filter(q => q.category === cat.id);
+            const total = catQuestions.length;
+            let answered = 0;
+            let correct = 0;
+
+            catQuestions.forEach(q => {
+                if (userAnswers[q.id]) {
+                    answered++;
+                    if (userAnswers[q.id].isCorrect) correct++;
+                }
+            });
+
+            const percent = total > 0 ? (correct / total) * 100 : 0;
+            
+            // Determinar color de barra
+            let barColor = 'bg-slate-300';
+            if (percent === 100) barColor = 'bg-emerald-500';
+            else if (percent >= 60) barColor = 'bg-brand-500';
+            else if (percent > 0) barColor = 'bg-amber-500';
+
+            const cardHtml = `
+                <div class="bg-slate-50 border border-slate-200 p-4 rounded-xl flex flex-col justify-between">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-xs font-bold text-slate-800 truncate">${cat.name}</span>
+                        <span class="text-xs text-slate-500 font-semibold">${correct} / ${total} Correctas</span>
+                    </div>
+                    <!-- Barra de progreso -->
+                    <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden mt-1.5">
+                        <div class="h-full ${barColor}" style="width: ${percent}%"></div>
+                    </div>
+                </div>
+            `;
+            gridContainer.innerHTML += cardHtml;
+        });
+    }
+
+    // PERSISTENCIA EN LOCALSTORAGE
+    function saveProgressToStorage() {
+        try {
+            localStorage.setItem('gramlab_4b_answers', JSON.stringify(userAnswers));
+        } catch(e) {
+            console.warn("No se pudo acceder al localStorage por políticas de iframe.");
+        }
+    }
+
+    function loadProgressFromStorage() {
+        try {
+            const saved = localStorage.getItem('gramlab_4b_answers');
+            if (saved) {
+                userAnswers = JSON.parse(saved);
+            }
+        } catch(e) {
+            console.warn("No se pudo acceder al localStorage por políticas de iframe.");
+        }
+    }
+
+    function resetAllQuizStats() {
+        userAnswers = {};
+        saveProgressToStorage();
+        updateProgressPanel();
+        renderQuizCategories();
+        if (activeQuizMode === 'category') {
+            startCategoryPractice(activeCategoryFilter);
+        } else {
+            startRandomExam();
+        }
+    }
+</script>
+
+</body>
+</html>
